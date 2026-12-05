@@ -426,7 +426,7 @@
   .hero {
     display: flex;
     flex-direction: column;
-    width: 100vw;
+    width: 100%;
     overflow: hidden;
   }
 
@@ -1091,11 +1091,22 @@
     .hero-sub { max-width: 100%; }
 
     .hero-panel {
-      border-left: 1px solid rgba(245,168,0,0.18);
+      border: 1px solid var(--gold);
       border-top: 3px solid var(--gold);
+      border-radius: 8px;
     }
 
     .panel-row { grid-template-columns: 1fr 1fr; }
+
+    .panel-divider { background: rgba(255,255,255,0.08); }
+
+    .panel-field-wrap:first-child {
+      border-left: none;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .panel-field-wrap:last-child {
+      border-right: none;
+    }
 
     .booking-body { grid-template-columns: 1fr; }
     .booking-summary {
@@ -1109,12 +1120,10 @@
   @media (max-width: 480px) {
     .hero-image-wrap { min-height: auto; }
 
-    @media (max-width: 480px) {
-  .hero-grid {
-    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 60% 30%, #000 40%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 25% at 50% 28%, #000 50%, transparent 75%);
-  }
-}
+    .hero-grid {
+      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 60% 30%, #000 40%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 25% at 50% 28%, #000 50%, transparent 75%);
+    }
 
     .hero-content {
       padding: calc(72px + 1.5rem) 1.25rem 2rem;
@@ -1152,24 +1161,10 @@
     }
     .hero-panel {
       padding: 1.25rem;
-      border-radius: 8px;
       margin-top: 1rem;
-      border: .7px solid var(--gold);
     }
 
     .panel-label { font-size: 1.2rem; margin-bottom: 1.4rem; }
-
-    /* Stack date/time rows on phone */
-    .panel-row { grid-template-columns: 1fr; }
-    .panel-field-wrap:first-child {
-      border-right: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .panel-field-wrap:last-child {
-      border-right: 1px solid rgba(255,255,255,0.06);
-      border-left: 1px solid rgba(255,255,255,0.06);
-    }
 
     .panel-btn { padding: 0.85rem; font-size: 1rem; }
 
