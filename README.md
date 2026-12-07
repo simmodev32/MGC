@@ -1,3 +1,17 @@
+# ⚠️ Archived — moved to mgc-mobility
+
+This repository is **archived and deprecated**. Active development has moved to:
+
+👉 **https://github.com/simmodev32/mgc-mobility**
+
+That repo is also the one connected to the live Vercel deployment at
+https://mgc-mobility.vercel.app. Please open new issues/PRs there instead.
+
+---
+
+<details>
+<summary>Original README (for reference)</summary>
+
 # sv
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
@@ -6,37 +20,16 @@ Everything you need to build a Svelte project, powered by [`sv`](https://github.
 
 If you're seeing this, you've probably already done this step. Congrats!
 
-```sh
+\`\`\`sh
 # create a new project
 npx sv create my-app
-```
+\`\`\`
 
 To recreate this project with the same configuration:
 
-```sh
+\`\`\`sh
 # recreate this project
 npx sv@0.16.1 create --template minimal --no-types --install npm ./
-```
+\`\`\`
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+</details>
