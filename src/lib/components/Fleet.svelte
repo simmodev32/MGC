@@ -102,7 +102,7 @@
   }
 
   .section-heading {
-    font-family: "Gabarito", sans-serif;
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(3rem, 5.5vw, 3rem);
     line-height: 1.05;
@@ -115,7 +115,7 @@
     gap: 0.5rem;
     border: 1px solid var(--gold);
     color: var(--gold);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.78rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -172,7 +172,7 @@
     left: 1rem;
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.65rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -192,7 +192,7 @@
   }
 
   .car-name {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.3rem;
     color: #ffffff;
     margin-bottom: 1.2rem;
@@ -215,7 +215,7 @@
   }
 
   .spec-val {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     color: #ffffff;
     margin-bottom: 0.2rem;
@@ -243,13 +243,13 @@
   }
 
   .car-price {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     color: var(--gold);
     line-height: 1;
   }
   .car-price span {
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.75rem;
     color: var(--muted);
     font-weight: 400;
@@ -258,7 +258,7 @@
   .car-btn {
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;

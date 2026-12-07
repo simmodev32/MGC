@@ -34,7 +34,7 @@
         <span class="accent">Wheel Today.</span>
       </h2>
       <p class="cta-sub">
-        Browse our fleet, pick your dates, and drive off in a vehicle that meets your standard. Serving Port of Spain, Piarco, San Fernando, and Chaguanas.
+        Browse our fleet, pick your dates, and send your booking request online.
       </p>
 
       <div class="cta-actions">
@@ -118,8 +118,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 80% 50%, rgba(245,168,0,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse at 20% 50%, rgba(245,168,0,0.04) 0%, transparent 60%);
+      radial-gradient(ellipse at 80% 50%, rgba(253,184,20,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 50%, rgba(253,184,20,0.04) 0%, transparent 60%);
     pointer-events: none;
   }
 
@@ -143,7 +143,7 @@
   }
 
   .cta-heading {
-    font-family: "Gabarito", sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(3rem, 5.5vw, 3.8rem);
     line-height: 1.05;
@@ -172,7 +172,7 @@
     gap: 0.5rem;
     background: var(--gold);
     color: #0A0A0A;
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.82rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -188,7 +188,7 @@
     gap: 0.6rem;
     background: transparent;
     color: #ffffff;
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.82rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -205,7 +205,7 @@
   /* ── REQUIREMENTS CARD ── */
   .requirements-card {
     background: #0A0A0A;
-    border: 1px solid rgba(245,168,0,0.2);
+    border: 1px solid rgba(253,184,20,0.2);
     border-radius: 8px;
     padding: 2rem;
   }
@@ -214,7 +214,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.9rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -244,8 +244,8 @@
   .req-icon {
     width: 32px;
     height: 32px;
-    background: rgba(245,168,0,0.1);
-    border: 1px solid rgba(245,168,0,0.2);
+    background: rgba(253,184,20,0.1);
+    border: 1px solid rgba(253,184,20,0.2);
     border-radius: 4px;
     display: flex;
     align-items: center;

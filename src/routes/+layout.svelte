@@ -3,21 +3,16 @@
 </script>
 
 <svelte:head>
-  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Suranna&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <title>MGC Mobility | Elevating Every Journey</title>
+  <meta name="description" content="Premium car rental in Trinidad and Tobago. Choose your vehicle and send a booking request online." />
 
-<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Exception: the hero heading uses Atkinson Hyperlegible Next, not Cal Sans — see Hero.svelte:519 -->
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 
   <meta name="theme-color" content="#0A0A0A0" />
-  <link href="https://fonts.googleapis.com/..." rel="stylesheet" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
 </svelte:head>
 
@@ -29,12 +24,14 @@
     --black:     #0A0A0A;
     --surface:   #111111;
     --surface-2: #191919;
-    --gold:      #F5A800;
-    --gold-dim:  #C98A00;
-    --gold-glow: rgba(245,168,0,0.15);
+    --gold:      #FDB814;
+    --gold-dim:  #D79C11;
+    --gold-glow: rgba(253,184,20,0.15);
     --white:     #FFFFFF;
     --muted:     #888888;
-    --border:    rgba(245,168,0,0.18);
+    --border:    rgba(253,184,20,0.18);
+    --font-display: "Cal Sans", sans-serif;
+    --font-body:    "DM Sans", sans-serif;
   }
 
   :global(*, *::before, *::after) {
@@ -46,7 +43,7 @@
   :global(html) { scroll-behavior: smooth; }
 
   :global(body) {
-  font-family: "Lexend", sans-serif;
+  font-family: var(--font-body);
     background: var(--black);
     color: var(--white);
     overflow-x: hidden;

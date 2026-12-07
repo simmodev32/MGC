@@ -25,9 +25,9 @@
 
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="footer-logo"><span>MGC</span> Car Rental & Leasing</div>
+      <div class="footer-logo"><span>MGC</span> Mobility</div>
       <p class="footer-tagline">
-        Trinidad & Tobago's trusted name in premium car rental and long-term vehicle leasing. Drive with confidence.
+        Elevating Every Journey.
       </p>
       <div class="footer-socials">
         <a href="/" class="social-icon" aria-label="Facebook">
@@ -58,7 +58,6 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#fleet">Our Fleet</a></li>
         <li><a href="#about">About MGC</a></li>
-        <li><a href="#testimonials">Reviews</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -70,7 +69,6 @@
         <li><a href="#fleet">Weekly Rental</a></li>
         <li><a href="#fleet">Long-Term Lease</a></li>
         <li><a href="#fleet">Chauffeur Services</a></li>
-        <li><a href="#fleet">Airport Pickup</a></li>
       </ul>
     </div>
 
@@ -110,7 +108,8 @@
               <polyline points="12 6 12 12 16 14"/>
             </svg>
           </div>
-          <div class="contact-text">Mon–Sat: 7am – 7pm<br>Sun: 8am – 4pm</div>
+          <!-- TODO client must confirm office hours -->
+          <div class="contact-text">Pickup and return: 8:00 AM – 6:00 PM</div>
         </div>
       </div>
     </div>
@@ -118,7 +117,7 @@
 
   <div class="footer-bottom">
     <div class="footer-copy">
-      © {new Date().getFullYear()} MGC Car Rental & Leasing. All rights reserved.
+      © {new Date().getFullYear()} MGC Mobility. All rights reserved.
     </div>
     <div class="footer-legal">
       <a href="https://www.instagram.com/simmooo32/">Developed By Keagan Simmons</a>
@@ -130,7 +129,7 @@
 <style>
   footer {
     background: #050505;
-    border-top: 1px solid rgba(245,168,0,0.12);
+    border-top: 1px solid rgba(253,184,20,0.12);
     padding: 70px 10vw 0;
   }
 
@@ -145,7 +144,7 @@
 
   /* ── BRAND ── */
   .footer-logo {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     letter-spacing: 0.08em;
     color: #ffffff;
@@ -168,7 +167,7 @@
   .social-icon {
     width: 36px;
     height: 36px;
-    border: 1px solid rgba(245,168,0,0.2);
+    border: 1px solid rgba(253,184,20,0.2);
     border-radius: 4px;
     display: flex;
     align-items: center;
@@ -183,7 +182,7 @@
 
   /* ── COLS ── */
   .footer-col-title {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.8rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -223,8 +222,8 @@
   .contact-icon {
     width: 28px;
     height: 28px;
-    background: rgba(245,168,0,0.08);
-    border: 1px solid rgba(245,168,0,0.15);
+    background: rgba(253,184,20,0.08);
+    border: 1px solid rgba(253,184,20,0.15);
     border-radius: 4px;
     display: flex;
     align-items: center;
@@ -282,7 +281,7 @@
 
       footer {
     background: #050505;
-    border-top: 1px solid rgba(245,168,0,0.12);
+    border-top: 1px solid rgba(253,184,20,0.12);
     padding: 70px 5vw 0;
   }
   }

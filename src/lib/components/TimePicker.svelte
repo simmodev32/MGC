@@ -105,7 +105,7 @@
     gap: 0.2rem;
     transition: background 0.15s;
   }
-  .tp-trigger:hover { background: rgba(245,168,0,0.06); }
+  .tp-trigger:hover { background: rgba(253,184,20,0.06); }
 
   .tp-label {
     font-size: 0.6rem;
@@ -119,13 +119,13 @@
   .tp-value {
     font-size: 0.85rem;
     color: #ffffff;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
   }
 
   .tp-placeholder {
     font-size: 0.85rem;
     color: #888888;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
   }
 
   /* ── MODAL ── */
@@ -143,7 +143,7 @@
 
   .tp-modal {
     background: #111111;
-    border: 1px solid rgba(245,168,0,0.2);
+    border: 1px solid rgba(253,184,20,0.2);
     border-radius: 8px;
     padding: 1.5rem;
     width: 100%;
@@ -159,11 +159,11 @@
   }
 
   .tp-modal-label {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #F5A800;
+    color: var(--gold);
   }
 
   .tp-close {
@@ -180,7 +180,7 @@
     transition: border-color 0.2s, color 0.2s;
     padding: 0;
   }
-  .tp-close:hover { border-color: #F5A800; color: #F5A800; }
+  .tp-close:hover { border-color: var(--gold); color: var(--gold); }
 
   .tp-cols {
     display: flex;
@@ -211,7 +211,7 @@
     max-height: 220px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(245,168,0,0.3) transparent;
+    scrollbar-color: rgba(253,184,20,0.3) transparent;
   }
 
   .tp-divider {
@@ -227,12 +227,12 @@
     background: transparent;
     border: none;
     color: #cccccc;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.85rem;
     text-align: left;
     cursor: pointer;
     transition: background 0.15s, color 0.15s;
   }
-  .tp-opt:hover { background: rgba(245,168,0,0.1); color: #ffffff; }
-  .tp-opt.selected { background: #F5A800; color: #0A0A0A; font-weight: 600; }
+  .tp-opt:hover { background: rgba(253,184,20,0.1); color: #ffffff; }
+  .tp-opt.selected { background: var(--gold); color: #0A0A0A; font-weight: 600; }
 </style>

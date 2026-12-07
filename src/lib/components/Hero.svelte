@@ -26,10 +26,15 @@
   let guestEmail    = $state('');
   let permitFile    = $state(null);
   let permitPreview = $state('');
+  let website       = $state('');
 
   // ── SUBMISSION ──
   let submitStatus = $state('idle');
   let submitError  = $state('');
+
+  // Mirrors MAX_PERMIT_BYTES in src/lib/server/booking.js (server-only module, can't import on the client)
+  const MAX_PERMIT_BYTES = 4 * 1024 * 1024;
+  const ALLOWED_PERMIT_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
 
   // ── COMPUTED ──
   let days = $derived(
@@ -82,6 +87,16 @@
   function handlePermitUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
+
+    if (file.size > MAX_PERMIT_BYTES || !ALLOWED_PERMIT_TYPES.includes(file.type)) {
+      e.target.value = '';
+      permitFile = null;
+      permitPreview = '';
+      submitError = 'Permit must be JPG, PNG or PDF, max 4MB.';
+      return;
+    }
+
+    submitError = '';
     permitFile = file;
     const reader = new FileReader();
     reader.onload = (ev) => { permitPreview = ev.target.result; };
@@ -99,6 +114,7 @@
     fd.append('phone',      guestPhone)
     fd.append('email',      guestEmail);
     fd.append('vehicle',    selectedVehicle.name);
+    fd.append('vehicleId',  selectedVehicle.id);
     fd.append('pickupDate', pickupDate);
     fd.append('pickupTime', pickupTime);
     fd.append('returnDate', returnDate);
@@ -106,19 +122,37 @@
     fd.append('days',       days);
     fd.append('totalPrice', totalPrice);
     fd.append('permit',     permitFile);
+    fd.append('website',    website);
 
     try {
       const res = await fetch('/api/booking', { method: 'POST', body: fd });
-      const data = await res.json();
+
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        submitStatus = 'error';
+        submitError = "We couldn't send your request. Please check your connection and try again, or call us.";
+        return;
+      }
+
       if (data.success) {
         submitStatus = 'success';
       } else {
         submitStatus = 'error';
-        submitError = data.error || 'Something went wrong.';
+        if (res.status === 429) {
+          submitError = 'Too many requests, please try again in a few minutes.';
+        } else if (data.errors) {
+          submitError = Object.values(data.errors).join(' ');
+        } else {
+          submitError = data.message || 'Something went wrong.';
+        }
       }
     } catch {
       submitStatus = 'error';
-      submitError = 'Network error. Please try again.';
+      submitError = "We couldn't send your request. Please check your connection and try again, or call us.";
+    } finally {
+      if (submitStatus === 'loading') submitStatus = 'error';
     }
   }
 
@@ -387,11 +421,20 @@
                     <line x1="12" y1="3" x2="12" y2="15"/>
                   </svg>
                   <span class="permit-label">Upload permit photo</span>
-                  <span class="permit-hint">JPG, PNG or PDF · Max 5MB</span>
+                  <span class="permit-hint">JPG, PNG or PDF · Max 4MB</span>
                 {/if}
-                <input type="file" accept="image/*,.pdf" onchange={handlePermitUpload} style="display:none" />
+                <input type="file" accept="image/jpeg,image/png,application/pdf" onchange={handlePermitUpload} style="display:none" />
               </label>
             </div>
+
+            <input
+              type="text"
+              name="website"
+              bind:value={website}
+              tabindex="-1"
+              autocomplete="off"
+              style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;"
+            />
 
             {#if submitStatus === 'error'}
               <div class="form-error">{submitError}</div>
@@ -496,7 +539,7 @@
     align-items: center;
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.82rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -511,7 +554,7 @@
     align-items: center;
     background: transparent;
     color: #ffffff;
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.82rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -535,7 +578,7 @@
   }
 
   .panel-label {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -584,7 +627,7 @@
   .sv-name {
     font-size: 0.9rem;
     color: #ffffff;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
   }
   .sv-price {
     font-size: 0.72rem;
@@ -594,7 +637,7 @@
   .field-placeholder {
     font-size: 0.9rem;
     color: var(--muted);
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
   }
 
   .panel-divider {
@@ -629,7 +672,7 @@
     width: 100%;
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -690,7 +733,7 @@
   }
 
   .modal-title {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.4rem;
     color: #ffffff;
   }
@@ -730,7 +773,7 @@
     cursor: pointer;
     transition: border-color 0.2s, transform 0.2s;
   }
-  .vehicle-option:hover { border-color: rgba(245,168,0,0.4); transform: translateY(-2px); }
+  .vehicle-option:hover { border-color: rgba(253,184,20,0.4); transform: translateY(-2px); }
   .vehicle-option.active { border-color: var(--gold); }
 
   .vo-image {
@@ -752,7 +795,7 @@
   }
 
   .vo-name {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1rem;
     color: #ffffff;
     margin-bottom: 0.25rem;
@@ -765,12 +808,12 @@
   }
 
   .vo-price {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     color: var(--gold);
   }
   .vo-price span {
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.72rem;
     color: var(--muted);
     font-weight: 400;
@@ -833,7 +876,7 @@
   }
 
   .sv-title {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     color: #ffffff;
   }
@@ -867,12 +910,12 @@
     justify-content: space-between;
     align-items: center;
     padding: 1.2rem 0 1rem;
-    border-top: 1px solid rgba(245,168,0,0.2);
+    border-top: 1px solid rgba(253,184,20,0.2);
     margin-top: 0.5rem;
   }
 
   .total-label {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -880,7 +923,7 @@
   }
 
   .total-price {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.6rem;
     color: var(--gold);
   }
@@ -900,7 +943,7 @@
   }
 
   .form-section-title {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.8rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -933,7 +976,7 @@
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 4px;
     color: #ffffff;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     font-size: 0.875rem;
     padding: 0.65rem 0.85rem;
     outline: none;
@@ -947,7 +990,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 1px dashed rgba(245,168,0,0.3);
+    border: 1px dashed rgba(253,184,20,0.3);
     border-radius: 6px;
     padding: 1.2rem;
     cursor: pointer;
@@ -956,7 +999,7 @@
     text-align: center;
     color: var(--muted);
   }
-  .permit-upload:hover { border-color: var(--gold); background: rgba(245,168,0,0.04); }
+  .permit-upload:hover { border-color: var(--gold); background: rgba(253,184,20,0.04); }
   .permit-upload.has-file { border-color: var(--gold); border-style: solid; }
 
   .permit-preview {
@@ -996,7 +1039,7 @@
     width: 100%;
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1024,7 +1067,7 @@
   .success-icon {
     width: 64px;
     height: 64px;
-    background: rgba(245,168,0,0.12);
+    background: rgba(253,184,20,0.12);
     border: 2px solid var(--gold);
     border-radius: 50%;
     display: flex;
@@ -1036,7 +1079,7 @@
   }
 
   .success-title {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1.6rem;
     color: #ffffff;
   }
@@ -1053,7 +1096,7 @@
     align-items: center;
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;

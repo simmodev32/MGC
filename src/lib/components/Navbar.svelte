@@ -15,12 +15,11 @@
 
 <nav>
 <a href="/" class="nav-logo">
-  <img src="/images/logo.jpg" alt="MGC Car Rental & Leasing" class="logo-img" />
+  <img src="/images/logo.jpg" alt="MGC Mobility" class="logo-img" />
 </a>
   <ul class="nav-links">
     <li><a href="#fleet">Fleet</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 
@@ -71,7 +70,7 @@ nav {
   .nav-cta {
     background: var(--gold);
     color: var(--black);
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;

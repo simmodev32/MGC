@@ -164,7 +164,7 @@ function isPast(day) {
     gap: 0.2rem;
     transition: background 0.15s;
   }
-  .dp-trigger:hover { background: rgba(245,168,0,0.06); }
+  .dp-trigger:hover { background: rgba(253,184,20,0.06); }
 
   .dp-label {
     font-size: 0.6rem;
@@ -178,13 +178,13 @@ function isPast(day) {
   .dp-value {
     font-size: 0.85rem;
     color: #ffffff;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
   }
 
   .dp-placeholder {
     font-size: 0.85rem;
     color: #888888;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
   }
 
   /* ── MODAL ── */
@@ -202,7 +202,7 @@ function isPast(day) {
 
   .dp-modal {
     background: #111111;
-    border: 1px solid rgba(245,168,0,0.2);
+    border: 1px solid rgba(253,184,20,0.2);
     border-radius: 8px;
     padding: 1.5rem;
     width: 100%;
@@ -218,11 +218,11 @@ function isPast(day) {
   }
 
   .dp-modal-label {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #F5A800;
+    color: var(--gold);
   }
 
   .dp-close {
@@ -239,7 +239,7 @@ function isPast(day) {
     transition: border-color 0.2s, color 0.2s;
     padding: 0;
   }
-  .dp-close:hover { border-color: #F5A800; color: #F5A800; }
+  .dp-close:hover { border-color: var(--gold); color: var(--gold); }
 
   .cal-header {
     display: flex;
@@ -249,23 +249,23 @@ function isPast(day) {
   }
 
   .cal-nav {
-    background: rgba(245,168,0,0.1);
-    border: 1px solid rgba(245,168,0,0.2);
+    background: rgba(253,184,20,0.1);
+    border: 1px solid rgba(253,184,20,0.2);
     border-radius: 4px;
     width: 30px;
     height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #F5A800;
+    color: var(--gold);
     cursor: pointer;
     transition: background 0.2s;
     padding: 0;
   }
-  .cal-nav:hover { background: rgba(245,168,0,0.2); }
+  .cal-nav:hover { background: rgba(253,184,20,0.2); }
 
   .cal-month {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 1rem;
     color: #ffffff;
   }
@@ -298,21 +298,21 @@ function isPast(day) {
     border: none;
     background: transparent;
     transition: background 0.15s, color 0.15s;
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-body);
     padding: 0;
   }
   .cal-day:hover:not(:disabled):not(.empty) {
-    background: rgba(245,168,0,0.15);
+    background: rgba(253,184,20,0.15);
     color: #ffffff;
   }
   .cal-day.selected {
-    background: #F5A800;
+    background: var(--gold);
     color: #0A0A0A;
     font-weight: 700;
   }
   .cal-day.today:not(.selected) {
-    border: 1px solid rgba(245,168,0,0.5);
-    color: #F5A800;
+    border: 1px solid rgba(253,184,20,0.5);
+    color: var(--gold);
   }
   .cal-day.past { opacity: 0.25; cursor: not-allowed; }
   .cal-day.empty { pointer-events: none; }

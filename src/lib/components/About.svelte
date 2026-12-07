@@ -36,19 +36,16 @@
 
   <div class="about-media" bind:this={imageRef}>
     <img src="/images/about-car.webp" alt="MGC fleet vehicle" />
-    <div class="image-tag">
-      <span class="tag-num">500+</span>
-      <span class="tag-label">Happy Cilents</span>
-    </div>
   </div>
 
   <div class="about-content" bind:this={contentRef}>
     <div class="section-eyebrow">Who We Are</div>
     <h2 class="section-heading">The rental business that<br>makes your life easier</h2>
+    <!-- TODO client copy -->
     <p class="about-body">
-      We built our reputation on a simple premise — every client deserves a fleet they can trust, service they can rely on, and terms that are completely transparent.
+      MGC Mobility is a car rental company in Trinidad and Tobago. We value Privacy, Comfort and Reliability in everything we do. Send us a booking request and we'll confirm availability for your dates.
     </p>
- 
+
 
     <div class="about-pillars">
       <div class="pillar">
@@ -75,8 +72,8 @@
             <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
           </svg>
         </div>
-        <div class="pillar-title">24/7 Support</div>
-        <div class="pillar-text">Our team is always reachable — the road doesn't keep office hours.</div>
+        <div class="pillar-title">Reliable Support</div>
+        <div class="pillar-text">Our team is reachable to help with your booking and any questions along the way.</div>
       </div>
       <div class="pillar">
         <div class="pillar-icon">
@@ -84,8 +81,8 @@
             <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7m0 0H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
           </svg>
         </div>
-        <div class="pillar-title">Fully Insured</div>
-        <div class="pillar-text">Comprehensive coverage options so you drive with complete peace of mind.</div>
+        <div class="pillar-title">Your Privacy Matters</div>
+        <div class="pillar-text">Your personal and booking information is handled with care and kept confidential.</div>
       </div>
     </div>
 
@@ -130,34 +127,6 @@
     pointer-events: none;
   }
 
-  .image-tag {
-    position: absolute;
-    bottom: 2rem;
-    right: -1.5rem;
-    background: var(--gold);
-    color: var(--black);
-    padding: 1rem 1.4rem;
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1;
-  }
-
-  .tag-num {
-    font-family: "Cal Sans", sans-serif;
-    font-size: 2rem;
-  }
-
-  .tag-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 0.3rem;
-    white-space: nowrap;
-  }
-
   /* ── CONTENT ── */
   .section-eyebrow {
     font-size: 0.7rem;
@@ -169,7 +138,7 @@
   }
 
   .section-heading {
-    font-family: "Gabarito", sans-serif;
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(3rem, 5.5vw, 3rem);
     line-height: 1;
@@ -201,7 +170,7 @@
   .pillar-icon {
     width: 40px;
     height: 40px;
-    background: rgba(245,168,0,0.12);
+    background: rgba(253,184,20,0.12);
     border-radius: 6px;
     display: flex;
     align-items: center;
@@ -211,7 +180,7 @@
   }
 
   .pillar-title {
-    font-family: "Cal Sans", sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     color: #ffffff;
     margin-bottom: 0.35rem;
@@ -233,6 +202,5 @@
       padding: 16vh 5vw;
     }
     .about-media img { height: 360px; }
-    .image-tag { right: 1rem; }
   }
 </style>
